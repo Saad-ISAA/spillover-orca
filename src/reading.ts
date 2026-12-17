@@ -53,11 +53,15 @@ const epochSeconds = (value: unknown): number | null => {
   return at === null ? null : at * 1000
 }
 
+/** Far more than is ever shown. The email pattern gets slow on very long text. */
+const MAX_READ = 1024
+
 /** Text as shown: one line, not too long. Spillover masks emails already; one that still shows up
  *  (in a bot's or a folder's name, say) is hidden here. */
 export function shownText(value: unknown, max = 80): string {
   if (typeof value !== 'string') throw new Error('expected text')
   const line = value
+    .slice(0, MAX_READ)
     .replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ')
     .replace(/[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+/g, (email) => (/^.\*{3}@/.test(email) ? email : '(email hidden)'))
     .trim()

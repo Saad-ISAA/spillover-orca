@@ -4,6 +4,7 @@ import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
+import { gzipSync } from 'node:zlib'
 import { checkCommand, findAnswer, quotePath, squash, unpack } from '../src/terminal-answer.ts'
 import { payload, terminal, TOOLS } from './answers.ts'
 
@@ -101,4 +102,11 @@ describe('the command', () => {
       rmSync(dir, { recursive: true })
     }
   })
+})
+
+test('a large answer with headers that never end is read quickly', () => {
+  const started = performance.now()
+  const text = `${'@@ x\n'.repeat(400_000)}\n@@ exit 0\n@@ usage\n{}\n@@ exit 3\n`
+  assert.deepEqual(unpack(gzipSync(text).toString('base64')).get('usage'), { exit: 3, body: '{}' })
+  assert.ok(performance.now() - started < 2_000)
 })

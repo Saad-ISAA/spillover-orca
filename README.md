@@ -2,6 +2,18 @@
 
 ![The Spillover panel in Orca, with the limits left on two accounts](assets/cover.png)
 
+When one Claude account runs out, your chats carry on with the next. Smaller tasks can run on other AI models instead of your Claude plan.
+
+That is what [Spillover](https://github.com/Saad-ISAA/spillover) does, a free app for macOS and Linux. This plugin shows it at work inside Orca.
+
+## What Spillover does
+
+- **An account for every folder.** Work projects use your work subscription, personal ones use yours, without signing in and out.
+- **Chats that carry on.** When an account reaches its limit, its chats can move to another account and continue the same conversation.
+- **Delegates.** A delegate is a helper your Claude chat hands a task to: reading long logs, drafting tests, a first review. It runs on a model from another AI provider, or on your own server, and gives back only the answer, so the task doesn't use up your Claude limit. You choose the providers and models, and can set cheaper ones for the night.
+
+## What the panel shows
+
 A sidebar panel and a status bar item for the Orca desktop app. They show what Spillover knows about your Claude accounts, on this computer or on another one you pick, and follow the workspace you have focused:
 
 - **Delegate gateway:** up or down, for how long, and when and why it last restarted.

@@ -77,8 +77,21 @@ export function unpack(payload: string): Map<string, Section> {
   }
   const text = gunzipSync(Buffer.from(payload, 'base64'), { maxOutputLength: MAX_ANSWER_BYTES }).toString('utf8')
   const sections = new Map<string, Section>()
-  for (const [, name, body, exit] of text.matchAll(/^@@ (\w+)\n([\s\S]*?)\n@@ exit (\d+)$/gm)) {
-    sections.set(name!, { exit: Number(exit), body: body!.trim() })
+  // Line by line, so an answer full of headers that never end takes no longer than its length.
+  let open: { name: string; body: string[] } | null = null
+  for (const line of text.split('\n')) {
+    if (!open) {
+      const name = /^@@ (\w+)$/.exec(line)?.[1]
+      if (name) open = { name, body: [] }
+      continue
+    }
+    const exit = /^@@ exit (\d+)$/.exec(line)?.[1]
+    if (exit === undefined) {
+      open.body.push(line)
+      continue
+    }
+    sections.set(open.name, { exit: Number(exit), body: open.body.join('\n').trim() })
+    open = null
   }
   return sections
 }

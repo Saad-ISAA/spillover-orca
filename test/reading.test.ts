@@ -152,3 +152,10 @@ describe('shown text', () => {
     assert.doesNotMatch(shown, /\/srv\/|jane@|4242|34200/)
   })
 })
+
+test('very long text is cut before it is searched for emails', () => {
+  const started = performance.now()
+  assert.equal(shownText('a'.repeat(1_000_000)).length, 80)
+  assert.equal(shownText(`me@example.com ${'a'.repeat(1_000_000)}`).startsWith('(email hidden) a'), true)
+  assert.ok(performance.now() - started < 1_000)
+})
