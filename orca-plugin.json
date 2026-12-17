@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "spillover",
   "name": "Spillover",
-  "version": "0.1.30",
+  "version": "0.1.31",
   "description": "When one Claude account runs out, your chats carry on with the next, and smaller tasks run on other AI models. See limits, forecasts, moves and savings from Spillover in Orca.",
   "author": { "name": "Saad Mujeeb", "url": "https://github.com/Saad-ISAA" },
   "license": "MIT",

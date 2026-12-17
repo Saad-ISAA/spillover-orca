@@ -11,7 +11,8 @@ const PANEL = 'insights'
  *  `orca` on a Mac and `orca-ide` on Linux. A plugin can't read its own key: it is the first one when
  *  installed from the directory or Git, and the second when installed from a folder. */
 const IS_MAC = process.platform === 'darwin'
-const OPEN_PANEL = ['Saad-ISAA.spillover', 'local.spillover']
+// Orca's own key for the listed plugin is all lower case; a folder install is local.spillover.
+const OPEN_PANEL = ['saad-isaa.spillover', 'local.spillover']
   .map((key) => `${IS_MAC ? 'orca' : 'orca-ide'} plugin open ${key} --panel ${PANEL}`)
   .join(' || ')
 

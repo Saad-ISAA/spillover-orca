@@ -38,7 +38,7 @@ A sidebar panel and a status bar item for the Orca desktop app. They show what S
 Or from a terminal (the command is `orca` on a Mac and `orca-ide` on Linux):
 
 ```sh
-orca plugin install https://github.com/Saad-ISAA/spillover-orca
+orca plugin install saad-isaa.spillover
 ```
 
 Orca answers `approval_required` and prints the same command with `--approve` and a fingerprint. Run that one to install.
@@ -112,8 +112,8 @@ Over SSH the check uses your own `ssh` command, with your keys and config.
 ## Update or remove
 
 ```sh
-orca plugin update Saad-ISAA.spillover     # asks for approval if it wants new access
-orca plugin uninstall Saad-ISAA.spillover  # removes the plugin and its approval
+orca plugin update saad-isaa.spillover     # asks for approval if it wants new access
+orca plugin uninstall saad-isaa.spillover  # removes the plugin and its approval
 ```
 
 If you installed it from a folder, its name is `local.spillover`. Uninstall that one first, then set your workspace and SSH settings again: they belong to the old name.
@@ -136,7 +136,7 @@ An update that adds a setting, a command or access stops with `approval_required
 | The connection to … dropped | Refresh |
 | SSH to … failed | Run `ssh user@host` in a terminal to see the reason |
 | No answer from … | The check took over 90 seconds. Run `spillover mcp-server call usage` there to see if it is slow |
-| Couldn't read the answer | Refresh. If it stays, see `orca plugin logs Saad-ISAA.spillover` |
+| Couldn't read the answer | Refresh. If it stays, see `orca plugin logs saad-isaa.spillover` |
 
 ## Work on it
 
